@@ -10,6 +10,7 @@ swebench-lite-repos/
 !qwen-serving/README.md
 qwen-fine-tuning-dpo/training-runs
 *.json
+!data/experiments.json
 *.jsonl
 *.diff
 qwen-fine-tuning-dpo/.dpo-venv-clean/*

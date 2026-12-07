@@ -51,6 +51,7 @@ train/validation split without loading model weights or using a GPU:
   --model Qwen/Qwen3.5-2B \
   --max-length 29000 \
   --max-steps 1 \
+  --validation-count 0 \
   --prepare-only
 ```
 
@@ -64,16 +65,23 @@ one-optimizer-step smoke run with the **same arguments**, without
   --output-dir training-runs/toy-qwen2b \
   --model Qwen/Qwen3.5-2B \
   --max-length 29000 \
-  --max-steps 1
+  --max-steps 1 \
+  --validation-count 0
 ```
 
 `--max-steps 1` limits optimizer updates, not the initial reference-model
-passes or validation, which can still take time. The trainer skips ineligible
-or over-length pairs without truncating them, holds out 16 validation pairs
-shorter than 8,192 tokens, and excludes their contexts from training. The
-current toy CSV passes preparation with this cutoff, but regenerated toy data
-may be too small for the split. The script's error text says four validation
-pairs; its current `VALIDATION_COUNT` is actually 16.
+passes, which can still take time. These smoke-test commands use
+`--validation-count 0` to train without holding out pairs. No validation loss
+or best-validation checkpoint is produced; periodic and final checkpoints are
+still saved. Disabling validation is useful for a tiny smoke test, but it does
+not measure generalization and should not be used to select a model.
+
+For a run with validation, omit `--validation-count` to hold out the default
+16 pairs, or set it to a positive number in **both** commands. Validation
+pairs must be shorter than 8,192 tokens, and their contexts are excluded from
+training. Use a new output directory when changing the validation count. The
+trainer skips ineligible or over-length pairs without truncating them; even
+with validation disabled, at least one eligible training pair is required.
 
 **Memory:** the 29,000-token cutoff allows long sequences and does not ensure
 the run fits a particular GPU. The current toy CSV includes sequences over
@@ -87,7 +95,8 @@ and may leave too little data. Use a new output directory when changing
 settings or input data. With the same data, arguments, and package versions,
 rerunning resumes the latest complete checkpoint automatically.
 
-The output directory contains the manifest, training and validation loss CSVs,
+The output directory contains the manifest, training and validation loss CSVs
+(the validation CSV has only a header when validation is disabled),
 checkpoints, and, on completion, the final LoRA adapter in `adapter/`. To run
 beyond the smoke test, choose a new output directory and increase
 `--max-steps` or omit it to train for the default one epoch.

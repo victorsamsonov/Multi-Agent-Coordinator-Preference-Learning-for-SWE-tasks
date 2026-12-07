@@ -240,7 +240,7 @@ def prepare_pairs(rows, tokenizer, max_length, skipped):
     return pairs
 
 
-def split_pairs(pairs, seed):
+def split_pairs(pairs, seed, validation_count=VALIDATION_COUNT):
     # Choose validation pairs from shorter sequences so repeated validation costs less.
     eligible = [
         pair
@@ -248,15 +248,18 @@ def split_pairs(pairs, seed):
         if pair["sequence_length"] < VALIDATION_MAX_LENGTH
     ]
 
-    if len(eligible) < VALIDATION_COUNT:
+    if validation_count < 0:
+        raise ValueError("Validation count must be nonnegative.")
+
+    if len(eligible) < validation_count:
         raise ValueError(
-            "Need at least four pairs with each full sequence "
-            "<8192 tokens."
+            f"Need at least {validation_count} pairs with each full sequence "
+            f"<{VALIDATION_MAX_LENGTH} tokens; found {len(eligible)}."
         )
 
     validation = random.Random(seed).sample(
         eligible,
-        VALIDATION_COUNT,
+        validation_count,
     )
 
     # Other comparisons for the same validation prompts must also
@@ -386,6 +389,12 @@ def main():
     parser.add_argument("--lora-r", type=int, default=8)
     parser.add_argument("--lora-alpha", type=int, default=16)
     parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument(
+        "--validation-count",
+        type=int,
+        default=VALIDATION_COUNT,
+        help="Number of held-out validation pairs; 0 disables validation.",
+    )
     parser.add_argument("--strict-only", action="store_true")
     parser.add_argument("--prepare-only", action="store_true")
     args = parser.parse_args()
@@ -408,6 +417,9 @@ def main():
         or args.learning_rate <= 0
     ):
         parser.error("Invalid optimization settings.")
+
+    if args.validation_count < 0:
+        parser.error("--validation-count must be nonnegative.")
 
     out = args.output_dir
     manifest_path = out / "training_manifest.json"
@@ -461,7 +473,6 @@ def main():
             }
         },
         "checkpoint_every": CHECKPOINT_EVERY,
-        "validation_count": VALIDATION_COUNT,
         "validation_max_length_exclusive": VALIDATION_MAX_LENGTH,
     }
 
@@ -490,7 +501,7 @@ def main():
         args.max_length,
         skipped,
     )
-    training, validation = split_pairs(pairs, args.seed)
+    training, validation = split_pairs(pairs, args.seed, args.validation_count)
 
     split = {
         "training_rows": [
@@ -532,6 +543,7 @@ def main():
         ),
         "checkpoint_selection": (
             "lowest held-out validation loss"
+            if validation else "periodic and final checkpoints; validation disabled"
         ),
     }
 
@@ -895,7 +907,7 @@ def main():
     current_epoch = 1
     next_start = 0
     order = None
-    best_validation_loss = float("inf")
+    best_validation_loss = float("inf") if validation else None
 
     total_steps = (
         math.ceil(
@@ -1104,6 +1116,7 @@ def main():
                     "saved_at_ns": time.time_ns(),
                     "validation_loss": (
                         histories["validation"][-1]["loss"]
+                        if histories["validation"] else None
                     ),
                 },
             )
@@ -1140,6 +1153,14 @@ def main():
     # Measure held-out loss and use it to decide whether to replace the best checkpoint.
     def validate_and_checkpoint(final=False):
         nonlocal best_validation_loss
+
+        if not validation:
+            manifest.update(optimizer_steps=step, best_validation_loss=None)
+            save_checkpoint(
+                "checkpoint-final" if final else f"checkpoint-{step:06d}"
+            )
+            save_json(manifest_path, manifest)
+            return
 
         # Avoid repeating validation when the current step
         # already has a saved validation result.
