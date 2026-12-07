@@ -1,0 +1,81 @@
+experiment,attempt_id,instance_id,steps,tool_calls,delegations,finish_calls,request_errors,steps_with_token_usage,reported_tokens,steps_with_latency,reported_latency_seconds,first_valid_delegation_step,delegation_calls_observed,delegation_calls_unclassified,rejected_delegation_steps,recovery_eligible_steps,recovered_within_two_steps
+"Qwen 2B — filtered DPO, 3.75 winning action quality score and gte 0.75 quality margin",d437eedc79c04a1993bf2a36e6c338d8,django__django-11019,30,29,15,0,0,30,165657,30,230.84289741516113,,15,0,15,15,0
+"Qwen 2B — filtered DPO, 3.75 winning action quality score and gte 0.75 quality margin",c847873e0318417c8ab0b8d1da53d7c9,django__django-12856,9,8,6,1,0,9,92271,9,220.20699524879456,4,6,0,2,2,1
+"Qwen 2B — filtered DPO, 3.75 winning action quality score and gte 0.75 quality margin",7ca3ac3769fa42cdb04e0377f67d48fd,django__django-12983,25,26,5,1,0,25,202329,25,339.9972879886627,,5,0,4,4,0
+"Qwen 2B — filtered DPO, 3.75 winning action quality score and gte 0.75 quality margin",62fc18b6cc7f4b51821b0ee42c266b06,django__django-13551,30,34,20,0,0,30,219068,30,272.5892972946167,21,19,1,16,14,2
+"Qwen 2B — filtered DPO, 3.75 winning action quality score and gte 0.75 quality margin",7e9cb1c412094166b28932d1f7ac46ff,django__django-14730,30,30,16,0,0,30,596632,30,1320.9187388420105,2,16,0,15,15,1
+"Qwen 2B — filtered DPO, 3.75 winning action quality score and gte 0.75 quality margin",e583b7ad7cf84d6c97cffb0173288f78,django__django-16041,30,27,4,0,0,30,168322,30,248.76151609420776,,4,0,4,4,0
+"Qwen 2B — filtered DPO, 3.75 winning action quality score and gte 0.75 quality margin",e82e8ba8d0a94cf2971bd6c079a97c4a,django__django-16379,26,26,21,0,0,26,190028,26,380.05532598495483,,20,1,20,18,0
+"Qwen 2B — filtered DPO, 3.75 winning action quality score and gte 0.75 quality margin",54bc2b3f7d6b4be898371875739d782a,django__django-16595,7,5,4,1,0,7,65607,7,235.08019495010376,1,4,0,2,2,2
+"Qwen 2B — filtered DPO, 3.75 winning action quality score and gte 0.75 quality margin",f3afc07fcb314fc39f443394a0ba275b,pallets__flask-4992,17,13,12,0,1,16,301276,17,411.2787730693817,2,12,0,6,6,5
+"Qwen 2B — filtered DPO, 3.75 winning action quality score and gte 0.75 quality margin",3b5c38f1452f4731806866c575da0489,psf__requests-2317,30,29,5,0,0,30,308421,30,552.0353291034698,,5,0,5,5,0
+"Qwen 2B — filtered DPO, 3.75 winning action quality score and gte 0.75 quality margin",66af4a3dfd28400d859ea3540ca95a87,pydata__xarray-4094,30,31,6,0,0,30,243148,30,229.96146297454834,,6,0,6,6,0
+"Qwen 2B — filtered DPO, 3.75 winning action quality score and gte 0.75 quality margin",c94542c4cf2d46a09d3d5ab9604b3963,pytest-dev__pytest-6116,4,3,2,1,0,4,25509,4,71.37186622619629,2,2,0,0,0,0
+"Qwen 2B — filtered DPO, 3.75 winning action quality score and gte 0.75 quality margin",cff74418a25e436f9b47c626759058c6,pytest-dev__pytest-8906,30,28,10,0,0,30,643456,30,601.7314121723175,1,9,1,7,7,0
+"Qwen 2B — filtered DPO, 3.75 winning action quality score and gte 0.75 quality margin",2f8e92a8092a48e59f0cc2ff212dbafc,scikit-learn__scikit-learn-13779,8,7,7,0,0,8,34050,8,233.7830512523651,,6,1,6,5,0
+"Qwen 2B — filtered DPO, 3.75 winning action quality score and gte 0.75 quality margin",dd009736251e4f2f9b43304e308bec7a,sympy__sympy-12171,21,22,6,5,0,21,338339,21,263.22395372390747,1,6,0,1,1,0
+"Qwen 2B — filtered DPO, 3.75 winning action quality score and gte 0.75 quality margin",36c308d5f53f4cb4b7650ce1307f27fa,sympy__sympy-13146,30,28,28,0,0,30,193126,30,367.757581949234,10,27,1,26,24,2
+"Qwen 2B — filtered DPO, 3.75 winning action quality score and gte 0.75 quality margin",bbae339f19cc444ca41579d87d16c932,sympy__sympy-13480,16,13,7,2,0,16,125536,16,273.6721262931824,8,7,0,4,4,3
+"Qwen 2B — filtered DPO, 3.75 winning action quality score and gte 0.75 quality margin",96ab9341f937418190a1e05ae91efc96,sympy__sympy-13647,5,4,3,1,0,5,60520,5,291.842410326004,1,3,0,1,1,1
+"Qwen 2B — filtered DPO, 3.75 winning action quality score and gte 0.75 quality margin",9290a9ec76794c7f8df32b9b3354772b,sympy__sympy-15011,9,6,5,0,1,8,140858,9,374.06823468208313,1,5,0,0,0,0
+"Qwen 2B — filtered DPO, 3.75 winning action quality score and gte 0.75 quality margin",cb3732d13c6b4b4992260c2667d6bb4c,sympy__sympy-15308,30,30,3,0,0,30,208628,30,148.81642866134644,,3,0,3,3,0
+"Qwen 2B — filtered DPO, 3.75 winning action quality score and gte 0.75 quality margin",ec3aefb2185f41608d42a984a2b950cf,sympy__sympy-18189,30,29,12,0,0,30,434768,30,688.9688901901245,1,12,0,10,9,0
+"Qwen 2B — filtered DPO, 3.75 winning action quality score and gte 0.75 quality margin",89d61d6d2e7f4cad8068ab6376dd9320,sympy__sympy-20639,30,31,26,0,0,30,241461,30,562.4726684093475,,25,1,25,23,0
+"Qwen 2B — filtered DPO, 3.75 winning action quality score and gte 0.75 quality margin",c83ea8a818ef4473b2ce87982cd8f1e2,sympy__sympy-22005,13,13,10,1,0,13,127243,13,284.4566204547882,1,9,1,6,5,2
+"Qwen 2B — filtered DPO, 3.75 winning action quality score and gte 0.75 quality margin",349774f6c6ae439ebb40ad8014430ee7,sympy__sympy-24066,10,11,8,3,0,10,163856,10,567.9578635692596,1,8,0,4,4,2
+"Qwen 2B — filtered DPO, 3.0 winning action quality score and gte 0.75 quality margin",7eed1bc43faa45f387451c3142fe873d,django__django-14730,30,33,0,0,0,30,159711,30,142.11091780662537,,0,0,0,0,0
+"Qwen 2B — filtered DPO, 3.0 winning action quality score and gte 0.75 quality margin",5d6394a303164ff08dfec766be387de7,django__django-16041,4,4,4,0,0,4,14646,4,161.96369457244873,,3,1,3,1,0
+"Qwen 2B — filtered DPO, 3.0 winning action quality score and gte 0.75 quality margin",afbc99340c0348519e7c666bce9737b2,django__django-16379,2,1,1,0,0,2,10876,2,33.90758299827576,1,1,0,0,0,0
+"Qwen 2B — filtered DPO, 3.0 winning action quality score and gte 0.75 quality margin",ffd0a8d5aa5547a5a6507b59451cd26a,django__django-16595,30,31,7,0,0,30,353623,30,177.13345766067505,16,7,0,3,2,0
+"Qwen 2B — filtered DPO, 3.0 winning action quality score and gte 0.75 quality margin",9e4b151269a64ad094420eac45e6e047,pallets__flask-4992,2,1,1,0,0,2,6559,2,36.64479303359985,,1,0,1,0,0
+"Qwen 2B — filtered DPO, 3.0 winning action quality score and gte 0.75 quality margin",9b907c817dec4ebaa3d88c19403ab800,psf__requests-2317,3,2,2,0,0,3,26656,3,50.34772992134094,1,2,0,0,0,0
+"Qwen 2B — filtered DPO, 3.0 winning action quality score and gte 0.75 quality margin",971e5025bdde4cf19226682a0597c1b9,pydata__xarray-4094,29,32,3,0,0,29,154420,29,172.95651841163635,28,3,0,2,2,2
+"Qwen 2B — filtered DPO, 3.0 winning action quality score and gte 0.75 quality margin",5fe752e62f7e49aeb49d91590f987f9f,pytest-dev__pytest-6116,30,44,6,0,0,30,346230,30,240.88367676734924,28,5,1,2,1,1
+"Qwen 2B — filtered DPO, 3.0 winning action quality score and gte 0.75 quality margin",54c8e5ff22604404b361b51e637a0624,pytest-dev__pytest-8906,30,30,1,0,0,30,223540,30,137.13306164741516,,1,0,1,1,0
+"Qwen 2B — filtered DPO, 3.0 winning action quality score and gte 0.75 quality margin",8fd5a14460124534b57b24af1ebeb877,scikit-learn__scikit-learn-13779,2,1,1,0,0,2,10143,2,30.62427043914795,1,1,0,0,0,0
+"Qwen 2B — filtered DPO, 3.0 winning action quality score and gte 0.75 quality margin",8aa7350ce1b6432fbba74225d20ea3af,sympy__sympy-12171,4,3,3,0,0,4,17647,4,46.009498596191406,3,3,0,2,2,2
+"Qwen 2B — filtered DPO, 3.0 winning action quality score and gte 0.75 quality margin",3552c06117bf4ab1b7c7ef41dde26b65,sympy__sympy-13146,2,1,1,0,0,2,11841,2,37.33339309692383,1,1,0,0,0,0
+"Qwen 2B — filtered DPO, 3.0 winning action quality score and gte 0.75 quality margin",28d336c959d0491bb38048b8798d33fc,sympy__sympy-13480,24,24,7,1,0,24,285694,24,190.48313927650452,8,7,0,3,3,1
+"Qwen 2B — filtered DPO, 3.0 winning action quality score and gte 0.75 quality margin",a58ff110e56c4f129b5f29e001a6b822,sympy__sympy-13647,27,26,4,0,0,27,385648,27,354.266366481781,8,4,0,3,3,1
+"Qwen 2B — filtered DPO, 3.0 winning action quality score and gte 0.75 quality margin",100b3c4669184b66bb0996a51c281ee5,sympy__sympy-15011,12,12,12,0,0,12,139728,12,363.6428098678589,1,12,0,10,8,0
+"Qwen 2B — filtered DPO, 3.0 winning action quality score and gte 0.75 quality margin",f7f620c28f264de2a4dc0c94f6b237be,sympy__sympy-15308,30,30,1,0,0,30,328459,30,141.36468386650085,,1,0,1,1,0
+"Qwen 2B — filtered DPO, 3.0 winning action quality score and gte 0.75 quality margin",bacbb343e8614501ab4e9279c07ac263,sympy__sympy-18189,30,30,0,0,0,30,345402,30,124.02577066421509,,0,0,0,0,0
+"Qwen 2B — filtered DPO, 3.0 winning action quality score and gte 0.75 quality margin",a9f7f6895e1f4295acc5e096551dc3ab,sympy__sympy-20639,9,9,3,1,0,9,148315,9,125.09016346931458,1,3,0,0,0,0
+"Qwen 2B — filtered DPO, 3.0 winning action quality score and gte 0.75 quality margin",3d197cb430af4f78abcf9e8e59aadd96,sympy__sympy-22005,8,7,7,0,1,7,126052,8,125.05350971221924,1,7,0,1,1,1
+"Qwen 2B — filtered DPO, 3.0 winning action quality score and gte 0.75 quality margin",d1c092bb48594179b3ed5948240fcb54,sympy__sympy-24066,2,1,1,0,0,2,11010,2,41.10565209388733,1,1,0,0,0,0
+Qwen 2B base,35d144fba0264720a0ef0b6c8042f775,django__django-14730,30,30,8,0,0,30,213420,30,63.253690004348755,,8,0,8,8,0
+Qwen 2B base,8f75e44f0e0e4b65820b5d55e4fc70ad,django__django-16041,25,24,22,1,0,25,510072,25,170.4899218082428,1,22,0,16,16,6
+Qwen 2B base,b900f1142b46462bb7ae41123a764f5e,django__django-16379,18,22,11,1,0,18,106137,18,208.16533589363098,,11,0,11,10,0
+Qwen 2B base,f2206baf0c1c4e438c04dcc6a56341b9,django__django-16595,26,26,11,2,0,26,386128,26,285.7141766548157,2,11,0,10,9,1
+Qwen 2B base,bf032594c73a40eabfa60e3d50b8df86,pallets__flask-4992,7,7,4,2,0,7,77101,7,58.1588990688324,2,4,0,1,1,1
+Qwen 2B base,973dc7f6323d4c66b63ccbb4d9b091a3,psf__requests-2317,6,6,5,1,0,6,25845,6,78.1942708492279,5,5,0,4,4,2
+Qwen 2B base,86b9893c67d441249becf8ec03cb1856,pydata__xarray-4094,30,30,28,0,0,30,386724,30,235.4640552997589,1,28,0,27,25,0
+Qwen 2B base,dfb0f8dc18e24ee5a4122407116719cb,pytest-dev__pytest-6116,30,29,22,0,0,30,186888,30,96.53946208953857,,21,1,21,19,0
+Qwen 2B base,e701017929ec4ff78ee66cf1d75cfd9c,pytest-dev__pytest-8906,28,16,13,0,0,28,348001,28,602.2845430374146,,13,0,13,13,0
+Qwen 2B base,98080fe94a2845b696968f291fd6aa83,scikit-learn__scikit-learn-13779,30,30,13,0,0,30,244353,30,166.67753434181213,25,12,1,11,9,2
+Qwen 2B base,8f0bdbe5a2bc4a1d84e5f4227c0eaa48,sympy__sympy-12171,30,30,6,0,0,30,206966,30,84.7908182144165,,6,0,6,4,0
+Qwen 2B base,fdad09fd73a64833a3cf0bae1906cf76,sympy__sympy-13146,30,30,9,0,0,30,239214,30,117.48747205734253,,9,0,9,9,0
+Qwen 2B base,ca221005b3e24f0eb583a9f3383f5daf,sympy__sympy-13480,3,3,1,1,0,3,20360,3,31.75783896446228,1,1,0,0,0,0
+Qwen 2B base,772b87996b2942eb99468a4a7d31ec90,sympy__sympy-13647,30,30,9,0,0,30,336992,30,120.31513714790344,1,9,0,8,8,0
+Qwen 2B base,4165a162c59548f4b6c9d3709aae7852,sympy__sympy-15011,30,29,12,0,0,30,244145,30,195.17003679275513,,12,0,12,12,0
+Qwen 2B base,6e43cec3642c4ee7a0cb32ef78181652,sympy__sympy-15308,21,20,16,1,0,21,316449,21,147.22283577919006,1,16,0,12,12,4
+Qwen 2B base,e31d4da5870c4be7808c2705d834aef4,sympy__sympy-18189,30,30,11,0,0,30,205856,30,128.8597810268402,,11,0,11,11,0
+Qwen 2B base,8a3b1bf5b2774750b5d6ccb997aadfe2,sympy__sympy-20639,12,12,1,0,0,12,46922,12,45.79566764831543,,1,0,1,1,0
+Qwen 2B base,b06c6250f7b84a23961684620c5db96a,sympy__sympy-22005,24,24,8,2,0,24,173845,24,142.94651317596436,,8,0,8,7,0
+Qwen 2B base,43950b01c71348799e6efef8e8ac4db4,sympy__sympy-24066,6,6,5,0,0,6,20063,6,24.72755789756775,,4,1,4,2,0
+GPT-6.1 Terra,4a92dc7b3b9e4f6dbfe2ec9eceee0372,django__django-14730,23,23,4,1,0,23,796742,23,376.74889039993286,11,4,0,0,0,0
+GPT-6.1 Terra,b1f08ba59d7b44f086db3ef974ed183c,django__django-16041,6,6,1,0,0,6,66533,6,89.39052391052246,,0,1,0,0,0
+GPT-6.1 Terra,a06649c9a8ba41a2ab2eb101c5750b24,django__django-16379,8,8,1,1,0,8,123975,8,111.20122337341309,6,1,0,0,0,0
+GPT-6.1 Terra,ffdff737594848408a3f882773d7d3fa,django__django-16595,13,26,2,1,0,13,490415,13,303.7190537452698,4,2,0,0,0,0
+GPT-6.1 Terra,5547f8cf67ab4056a03b73123bb6e1bb,pallets__flask-4992,8,15,2,1,0,8,181946,8,164.91544151306152,5,2,0,0,0,0
+GPT-6.1 Terra,89010283eb6248209576f60e61e0f291,psf__requests-2317,10,22,2,1,0,10,286287,10,109.26484155654907,6,2,0,0,0,0
+GPT-6.1 Terra,edebd8a7695542f58488b93145797eb5,pytest-dev__pytest-6116,10,21,3,1,0,10,313964,10,144.4470338821411,5,3,0,0,0,0
+GPT-6.1 Terra,07f1f615c2e94e3ca1108a7278b78905,pytest-dev__pytest-8906,10,21,2,1,0,10,307688,10,159.22437977790833,4,2,0,0,0,0
+GPT-6.1 Terra,80cb6b3a024d46d6b00e7fbb8d5bc934,scikit-learn__scikit-learn-13779,10,10,1,1,0,10,195238,10,98.89797735214233,7,1,0,0,0,0
+GPT-6.1 Terra,764777848e114c679cacdd90d3c0d54e,sympy__sympy-12171,7,16,2,1,0,7,159686,7,158.57023453712463,4,2,0,0,0,0
+GPT-6.1 Terra,f32cc7fc67a84ceca4e176a809978184,sympy__sympy-13146,13,13,3,1,0,13,328558,13,158.49286198616028,5,3,0,0,0,0
+GPT-6.1 Terra,bc763785e1784d97b23e3fbe1c9252fb,sympy__sympy-13480,7,15,1,1,0,7,135300,7,99.75466775894165,5,1,0,0,0,0
+GPT-6.1 Terra,4e3748f2ed424aa4ac2328856b8dfac0,sympy__sympy-15011,25,25,10,1,0,25,1720272,25,479.80883049964905,7,10,0,0,0,0
+GPT-6.1 Terra,968286e668ec48b6964e5d025fa9201d,sympy__sympy-15308,9,21,2,1,0,9,283475,9,160.2744104862213,4,2,0,0,0,0
+GPT-6.1 Terra,8ae2ea7207cc4cb684d5317729e3e2fd,sympy__sympy-18189,16,16,3,1,0,16,375522,16,157.1122555732727,11,3,0,0,0,0
+GPT-6.1 Terra,825c8aea1bf7409b9f7438945ee91941,sympy__sympy-22005,6,9,2,1,0,6,200135,6,127.41153335571289,2,2,0,0,0,0

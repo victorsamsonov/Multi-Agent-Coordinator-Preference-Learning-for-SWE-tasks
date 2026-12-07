@@ -1,0 +1,14 @@
+# SWE-bench evaluation and setup recipes
+swebench==4.1.0
+huggingface_hub
+pyarrow
+
+# Metadata and repository helpers
+datasets
+pandas
+GitPython
+
+# OpenHands version matching your container
+openhands-sdk==1.58.1
+openhands-tools==1.58.1
+openhands-workspace==1.58.1
