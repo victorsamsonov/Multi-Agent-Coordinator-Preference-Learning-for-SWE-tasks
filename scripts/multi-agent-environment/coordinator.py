@@ -13,6 +13,13 @@ from threading import Lock
 import uuid
 
 from dotenv import load_dotenv
+COORDINATOR_DIR = Path(__file__).resolve().parent
+TRACE_PROCESSING_DIR = COORDINATOR_DIR.parent / "trace-processing"
+
+# In Docker the helper is copied beside this script.
+if not (COORDINATOR_DIR / "trace_to_csv.py").is_file():
+    sys.path.insert(0, str(TRACE_PROCESSING_DIR))
+
 from trace_to_csv import (
     DecisionRecorder,
     redact_config_secrets,
@@ -1034,7 +1041,11 @@ def main():
         "repo_tools.py",
         "trace_to_csv.py",
     ):
-        source = Path(__file__).resolve().with_name(filename)
+        source = (
+            TRACE_PROCESSING_DIR / filename
+            if filename == "trace_to_csv.py"
+            else COORDINATOR_DIR / filename
+        )
 
         subprocess.run(
             [
