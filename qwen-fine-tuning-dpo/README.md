@@ -1,0 +1,89 @@
+# Toy Qwen DPO training
+
+This example trains a QLoRA adapter for `Qwen/Qwen3.5-2B` from the toy
+preference pairs at `../data/toy_run/dpo_data/dpo_pairs/dpo_pairs.csv`. First
+generate the CSV using the trace-processing workflow in
+[`scripts/README.md`](../scripts/README.md). Run the commands below from
+`qwen-fine-tuning-dpo/`.
+
+## Requirements
+
+- A CUDA GPU with BF16 support, sufficient VRAM and disk space, and a working
+  NVIDIA driver. Training uses a 4-bit quantized base model and updates a LoRA
+  adapter; it does not update worker models.
+- A Python environment with CUDA-compatible PyTorch, `transformers` with
+  Qwen3.5 support, `peft`, `bitsandbytes`, `numpy`, and `safetensors`.
+  The commands below use the existing `.dpo-venv-clean` environment; create
+  or substitute a suitable environment on your machine. You can check imports
+  with `./.dpo-venv-clean/bin/python environment_debugging.py`.
+- Access to the Qwen model and tokenizer on Hugging Face, or an existing local
+  cache. The trainer loads the pinned revision recorded in the CSV, so the
+  model name and tokenizer/chat-template hashes must match its format contract.
+
+For a new environment, create the virtual environment, install a PyTorch
+build appropriate for your CUDA setup using the
+[PyTorch installation instructions](https://pytorch.org/get-started/locally/),
+and install the remaining packages:
+
+```bash
+python3 -m venv .dpo-venv-clean
+# Install the appropriate PyTorch build into .dpo-venv-clean first.
+./.dpo-venv-clean/bin/python -m pip install transformers peft bitsandbytes numpy safetensors
+./.dpo-venv-clean/bin/python environment_debugging.py
+```
+
+The repository does not provide a complete cross-platform training lockfile;
+package and CUDA compatibility depend on your machine.
+
+## Prepare and train
+
+First validate the CSV, tokenizer formatting, length cutoff, and
+train/validation split without loading model weights or using a GPU:
+
+```bash
+./.dpo-venv-clean/bin/python dpo_training_script.py \
+  --csv ../data/toy_run/dpo_data/dpo_pairs/dpo_pairs.csv \
+  --output-dir training-runs/toy-qwen2b \
+  --model Qwen/Qwen3.5-2B \
+  --max-length 29000 \
+  --max-steps 1 \
+  --prepare-only
+```
+
+The preparation step writes `training_manifest.json`. If it succeeds, start a
+one-optimizer-step smoke run with the **same arguments**, without
+`--prepare-only`:
+
+```bash
+./.dpo-venv-clean/bin/python dpo_training_script.py \
+  --csv ../data/toy_run/dpo_data/dpo_pairs/dpo_pairs.csv \
+  --output-dir training-runs/toy-qwen2b \
+  --model Qwen/Qwen3.5-2B \
+  --max-length 29000 \
+  --max-steps 1
+```
+
+`--max-steps 1` limits optimizer updates, not the initial reference-model
+passes or validation, which can still take time. The trainer skips ineligible
+or over-length pairs without truncating them, holds out 16 validation pairs
+shorter than 8,192 tokens, and excludes their contexts from training. The
+current toy CSV passes preparation with this cutoff, but regenerated toy data
+may be too small for the split. The script's error text says four validation
+pairs; its current `VALIDATION_COUNT` is actually 16.
+
+**Memory:** the 29,000-token cutoff allows long sequences and does not ensure
+the run fits a particular GPU. The current toy CSV includes sequences over
+26,000 tokens. A smaller cutoff reduces memory pressure but may leave too few
+pairs or no training contexts; collect more diverse data if needed.
+
+By default all training-eligible pairs are used, including the special
+original-versus-worst pairs that may fail strict filters. Add `--strict-only`
+to both commands to require `passes_strict_filters`; this changes the split
+and may leave too little data. Use a new output directory when changing
+settings or input data. With the same data, arguments, and package versions,
+rerunning resumes the latest complete checkpoint automatically.
+
+The output directory contains the manifest, training and validation loss CSVs,
+checkpoints, and, on completion, the final LoRA adapter in `adapter/`. To run
+beyond the smoke test, choose a new output directory and increase
+`--max-steps` or omit it to train for the default one epoch.

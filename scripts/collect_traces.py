@@ -297,7 +297,7 @@ def main():
         args.output_dir or task_dir / "dpo_data/dpo_trace_data/terra_collection"
     ).expanduser().resolve()
 
-    task_script = task_dir / "task_run.sh"
+    task_script = Path(__file__).resolve().with_name("task_run.sh")
     ledger = output_dir / "collection_attempts.csv"
 
     if not task_script.is_file():

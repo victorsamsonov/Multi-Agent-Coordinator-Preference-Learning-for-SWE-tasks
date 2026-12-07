@@ -5,6 +5,9 @@ swebench-lite-repos
 swebench-lite-repos/
 *.log
 *.md
+!scripts/README.md
+!qwen-fine-tuning-dpo/README.md
+!qwen-serving/README.md
 qwen-fine-tuning-dpo/training-runs
 *.json
 *.jsonl
@@ -16,3 +19,4 @@ __pycache__
 dpo_trace_data/
 dpo_candidates/
 task-metadata.csv
+toy_run

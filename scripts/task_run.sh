@@ -46,7 +46,7 @@ for filename in \
     coordinator.py \
     env_setup.py \
     repo_tools.py \
-    ../trace_processing/trace_to_csv.py
+    ../trace-processing/trace_to_csv.py
 do
     if [[ ! -f "$PROJECT_DIR/$filename" ]]; then
         echo "Required file missing: $PROJECT_DIR/$filename" >&2
