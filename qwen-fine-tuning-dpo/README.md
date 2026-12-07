@@ -6,6 +6,11 @@ generate the CSV using the trace-processing workflow in
 [`scripts/README.md`](../scripts/README.md). Run the commands below from
 `qwen-fine-tuning-dpo/`.
 
+For the full experiment, the stricter preference dataset used a chosen-action
+quality score above **3.5** and a margin above 0.75. Some saved figure labels
+say 3.75; see the [full experiment guide](../README.md#full-experiment)
+for the correction and training commands.
+
 ## Requirements
 
 - A CUDA GPU with BF16 support, sufficient VRAM and disk space, and a working

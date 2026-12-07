@@ -179,3 +179,8 @@ may retain a special original-versus-worst comparison even if it fails the
 strict filters, so `training_eligible` alone does not guarantee that all
 quality thresholds passed. Decision-model scores are synthetic judgments,
 not measurements of task resolution.
+
+For the full experiment's stricter dataset, the chosen-action quality cutoff
+was **above 3.5**, with a margin above 0.75. Some saved figure labels say
+3.75; see the [full experiment guide](../README.md#full-experiment) for the
+correction and filtering command.

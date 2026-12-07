@@ -12,6 +12,7 @@ Requires `uv` and a working NVIDIA GPU driver. Verify GPU access:
 nvidia-smi
 ```
 
+
 Create a Python 3.12 environment if `.venv` does not already exist:
 
 ```bash
@@ -141,19 +142,41 @@ from `qwen-serving/` you can use:
 export ADAPTER_PATH="$(pwd)/../qwen-fine-tuning-dpo/training-runs/toy-qwen2b/adapter"
 ```
 
-Alternatively, download a coordinator adapter from Hugging Face:
+Alternatively, download the final coordinator adapters trained during the
+project. V1 uses the less-restrictive preference data, while v2 uses the
+filtered dataset with a chosen-action quality score **above 3.5** and a score
+margin above 0.75. Some saved figures label the v2 cutoff as 3.75; the actual
+cutoff was 3.5. The preference datasets are
+[`data/dpo_data_final/dpo_pairs/dpo_pairs.csv`](../data/dpo_data_final/dpo_pairs/dpo_pairs.csv)
+and [`dpo_pairs_filtered.csv`](../data/dpo_data_final/dpo_pairs/dpo_pairs_filtered.csv),
+respectively. `scored_actions.csv` in the same directory contains decision-model
+scores and metadata for candidate actions. See the [full experiment guide](../README.md#full-experiment)
+for details on filtering and the cutoff correction.
 
 - [vicsonsam/qwen3.5-2b-coordinator-qlora-dpo-v1](https://huggingface.co/vicsonsam/qwen3.5-2b-coordinator-qlora-dpo-v1)
 - [vicsonsam/qwen3.5-2b-coordinator-qlora-dpo-v2](https://huggingface.co/vicsonsam/qwen3.5-2b-coordinator-qlora-dpo-v2)
 
-For example, to download v1 and use it for serving:
+For example, to download v1 into the Hugging Face cache and set the adapter
+path to the downloaded snapshot:
+
+```bash
+ADAPTER_PATH="$(hf download vicsonsam/qwen3.5-2b-coordinator-qlora-dpo-v1 --quiet)"
+export ADAPTER_PATH
+echo "$ADAPTER_PATH"
+```
+
+The path points to a snapshot under the Hugging Face cache, not the current
+directory. This also works if you already downloaded the adapter with
+`hf download` without `--local-dir`. Replace `v1` with `v2` in the download
+command to use the other adapter. If the download fails, resolve the error
+before continuing.
+
+Alternatively, to place the files in a directory under `qwen-serving/`:
 
 ```bash
 export ADAPTER_PATH="$(pwd)/adapters/qwen-coordinator-v1"
 hf download vicsonsam/qwen3.5-2b-coordinator-qlora-dpo-v1 --local-dir "$ADAPTER_PATH"
 ```
-
-Replace `v1` with `v2` in both lines to use the other adapter.
 
 Verify the adapter before serving:
 
@@ -222,3 +245,131 @@ Set `ADAPTER_PATH` again if opening a new terminal, then run the serving command
 
 Keep the CUDA environment exports active when running the vLLM serving
 command. Repeat them when opening a new terminal.
+
+## 7. Collect traces with the served coordinator
+
+Keep vLLM running and open a second terminal. Complete the environment, Docker
+image, and API-key setup in [`scripts/README.md`](../scripts/README.md#1-prepare-the-environment)
+first if you haven't done so yet (if you are following the previous toy setup steps you do not need to worry about this). The coordinator runs on the host, so it can reach the server at
+`localhost`; the task container does not need to connect to vLLM directly.
+The coordinator uses `qwen-coordinator`, but workers still use the paid
+OpenRouter model `openai/gpt-6.1-terra-pro`.
+
+From the repository's `scripts/` directory, load your existing `.env` and run
+one test task:
+
+```bash
+cd /path/to/research/scripts
+set -a
+source .env
+set +a
+
+./swebench/bin/python collect_traces.py \
+  --metadata-path ../data/metadata/metadata_test_final.csv \
+  --coordinator-model qwen-coordinator \
+  --coordinator-base-url http://localhost:8001/v1 \
+  --condenser false \
+  --coordinator-steps 5 \
+  --worker-steps 5 \
+  --max-response-tokens 8192 \
+  --runs-dir ../data/qwen_serving_example/runs \
+  --output-dir ../data/qwen_serving_example/collection \
+  --limit 1
+```
+
+Add `--dry-run` to preview the selected task; it does not contact vLLM or run
+the task. Use `--instance-id ID` to select a task from the metadata, or change
+`--limit` to `0` to run all pending tasks. Use a fresh runs and collection
+directory for each model or experiment: the collector resumes from its ledger
+and skips completed tasks. The collector also runs SWE-bench evaluation, which
+can take substantial time and resources. Logs and the attempt ledger are in
+`collection/`; trace steps and evaluation reports are under `runs/`.
+
+**Container safety:** the task runner removes existing task containers with the
+configured `CONTAINER_PREFIX` at startup. Do not run experiments concurrently
+with the same prefix; set a unique prefix in the shell when needed.
+
+## 8. Score the traces and analyze the experiment
+
+After collection finishes and produces coordinator step JSON files, run these
+commands from `scripts/`. The trace scorer uses the paid OpenRouter Decisions
+API (`openai/gpt-6-luna-decisions` by default), so the API key must be loaded
+in this terminal. The first command previews the inputs without making API
+calls or writing scores; remove `--dry-run` to score them:
+
+```bash
+./swebench/bin/python ../data/score_traces.py \
+  --runs-dir ../data/qwen_serving_example/runs \
+  --output ../data/qwen_serving_example/trace_scores.csv \
+  --dry-run
+
+./swebench/bin/python ../data/score_traces.py \
+  --runs-dir ../data/qwen_serving_example/runs \
+  --output ../data/qwen_serving_example/trace_scores.csv
+```
+
+The CSV contains judge scores for delegation, tool use, recovery, and
+verification, as well as applicability and context-sufficiency probabilities.
+Inspect `status` and `error` for failed or skipped traces. The scorer skips
+inputs over 180,000 characters by default; adjust `--max-chars` if needed.
+It caches judge responses beside the output CSV, which is rewritten on reruns.
+These synthetic judgments are separate from SWE-bench task resolution.
+
+Summarize the SWE-bench reports generated during collection:
+
+```bash
+./swebench/bin/python ../data/summarize_evaluations.py \
+  ../data/qwen_serving_example/runs
+```
+
+For trace metrics, resolution plots, and optional training-loss plots, install
+the analysis dependency into the collection environment if needed:
+
+```bash
+uv pip install --python swebench/bin/python matplotlib
+```
+
+Create a manifest for this run. Paths in the manifest are relative to the
+manifest file, not the current working directory. This example uses
+`include_training: false` because the downloaded adapter does not include loss
+CSVs. Use a fresh example directory if you want to preserve an existing manifest
+or analysis output.
+
+```bash
+cat > ../data/qwen_serving_example/experiments.json <<'JSON'
+[
+  {
+    "name": "Qwen coordinator v1",
+    "trace_dir": "runs",
+    "include_training": false
+  }
+]
+JSON
+
+./swebench/bin/python ../data/analyze_experiments.py \
+  ../data/qwen_serving_example/experiments.json \
+  --output-dir ../data/qwen_serving_example/analysis
+```
+
+The analysis writes `attempt_metrics.csv`, `experiment_summary.csv`,
+`trace_comparison.png`, and `tasks_solved.png`. It reads benchmark reports
+from the runs directory; it does **not** read the judge-score CSV. Add manifest
+entries with distinct names and trace directories to compare experiments. To
+include a loss plot, set `include_training` to `true` and add a `training_dir`
+containing `training_loss.csv` and `validation_loss.csv`.
+
+For a comparison of the judge scores themselves, use
+[`data/trace_evaluation.ipynb`](../data/trace_evaluation.ipynb). It expects
+three separately scored CSVs for base Qwen and the two DPO adapters; update
+its `FILES` and `DATA_DIR` settings to match your outputs and ensure each has
+scored traces. From `scripts/`, install the notebook dependencies if needed
+and open it in Jupyter:
+
+```bash
+uv pip install --python swebench/bin/python pandas matplotlib notebook
+./swebench/bin/jupyter notebook ../data/trace_evaluation.ipynb
+```
+
+Run the notebook cells after updating the input paths. It writes a plot to an
+analysis directory; its scores are independent of the metrics produced by
+`analyze_experiments.py`.
