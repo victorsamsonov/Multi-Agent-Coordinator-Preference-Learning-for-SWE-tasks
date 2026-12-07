@@ -12,7 +12,7 @@ I acknowledge using AI to help guide the implementation of this project.
   Copyright (c) 2026 OpenHands contributors.
 
 These licenses apply to the respective third-party software, not automatically
-to this repository. Other dependencies and models may have their own licenses.
+to this repository. 
 
 ## Repository structure
 
