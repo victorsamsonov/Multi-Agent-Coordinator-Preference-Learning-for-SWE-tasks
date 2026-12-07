@@ -1,6 +1,6 @@
 # Multi-Agent Coordiantor Preference learning for SWE tasks
 
-I acknowledge using AI to help guide the implementation of this project.
+I acknowledge using AI to accelerate the implementation of this project.
 
 ## Third-party software
 
