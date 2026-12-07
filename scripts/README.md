@@ -9,7 +9,7 @@ directory already exists.
 
 ## 1. Prepare the environment
 
-You need Git, a working Docker installation, network access to GitHub and
+You need `uv`, Git, a working Docker installation, network access to GitHub and
 Hugging Face, and an OpenRouter API key with access to the models below. Trace
 collection, candidate generation, and scoring make paid model calls. Task
 environment setup and SWE-bench evaluation can also take significant time,
@@ -18,8 +18,8 @@ disk space, and CPU resources.
 For a new Python environment (the examples use Python 3.12):
 
 ```bash
-python3 -m venv swebench
-./swebench/bin/python -m pip install -r requirements.txt python-dotenv jsonschema transformers
+uv venv --python 3.12 swebench
+uv pip install --python swebench/bin/python -r requirements.txt python-dotenv jsonschema transformers
 ```
 
 If `swebench/` already exists, use a suitable existing environment instead of
@@ -33,11 +33,23 @@ Build the OpenHands image expected by the task runner:
 docker build -t cs329h-openhands:1.58.1 multi-agent-environment
 ```
 
-Set the API key in your shell without committing it:
+Create `scripts/.env` from the example in the `scripts/` directory, unless
+you already have one:
 
 ```bash
-export OPENROUTER_API_KEY="YOUR_OPENROUTER_API_KEY"
+cp -n .env.example .env
 ```
+
+Edit `.env` and replace `YOUR_KEY` with your OpenRouter API key. Load the
+settings into your shell so the collector and its subprocesses can use them:
+
+```bash
+set -a
+source .env
+set +a
+```
+
+Do not commit `.env` or share your API key.
 
 **Container safety:** `task_run.sh` removes existing containers with its
 task-container label and the configured `CONTAINER_PREFIX` at startup. Do not
@@ -46,16 +58,18 @@ run it alongside other experiments using the same prefix. You can set a unique
 
 ## 2. Collect a coordinator trace
 
+Note that this is not expected to complete the task, fir the training set, this was executed with 30 coordinator steps and 45 worker steps to provide a large enough budget to collect relevant data.
+
 ```bash
 ./swebench/bin/python collect_traces.py \
-  --metadata-path ../data/toy_run/experiment-01/metadata/dev_metadata.csv \
+  --metadata-path ../data/metadata/dev_metadata.csv \
   --coordinator-model openai/gpt-6.1-terra-pro \
   --condenser false \
-  --coordinator-steps 10 \
+  --coordinator-steps 3 \
   --worker-steps 15 \
   --max-response-tokens 8192 \
-  --runs-dir ../data/toy_run/experiment-01/runs \
-  --output-dir ../data/toy_run/experiment-01/collection \
+  --runs-dir ../data/toy_run/ \
+  --output-dir ../data/toy_run/collection \
   --limit 1
 ```
 
@@ -82,17 +96,17 @@ After collecting at least one run with decision traces:
 
 ```bash
 ./swebench/bin/python trace-processing/traces_to_dpo.py \
-  --runs-dir ../data/toy_run/experiment-01/runs \
+  --runs-dir ../data/toy_run \
   --data-dir ../data/toy_run/dpo_data \
-  --n-candidates 4
+  --n-candidates 1
 ```
 
 For each selected run, the wrapper:
 
 1. Exports one decision context per row using `trace_to_csv.py`.
-2. Uses GPT-6.1 Terra Pro to generate four alternative next actions per
+2. Uses GPT-6.1 Terra Pro to generate alternative next actions per
    context with sampled target severities. These are generation targets,
-   not preference labels. The original trace action is also available to the
+   not preference labels. Essentially we have a diverse set of data that can result in different preference pairs. The original trace action is also available to the
    scorer.
 3. Converts the candidate JSONL into a CSV with `full_record_json`.
 4. Uses the GPT-6 Luna Decisions API to assess action quality, usability,
@@ -108,16 +122,12 @@ candidate generation when settings match; scoring caches matching judge
 requests but rewrites its output CSVs. Use a fresh data directory when
 changing experiment settings.
 
-**Known wrapper issue:** the scorer writes `dpo_pairs/dpo_pairs.csv`, but the
-wrapper then checks for `dpo_pairs/final_dpo_pairs.csv`. Consequently the
-wrapper currently exits with an error at the final check even if scoring
-succeeded. Inspect `dpo_pairs.csv` and the scorer's output rather than assuming
-the error means the pair file was not created. Other errors can stop the
-pipeline earlier and should be investigated separately.
+The wrapper checks that `dpo_pairs/dpo_pairs.csv` contains at least one pair
+after scoring. If it does not, inspect the scorer's output for details.
 
 ## 4. Inspect the outputs
 
-Under `../data/toy_run/experiment-01/dpo_data/`:
+Under `../data/toy_run/dpo_data/`:
 
 | Path | Contents |
 | --- | --- |
