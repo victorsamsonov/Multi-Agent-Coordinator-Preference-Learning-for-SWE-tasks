@@ -241,7 +241,7 @@ def main():
         "--max-sequence-length", args.max_sequence_length,
     )
 
-    final_csv = pairs_dir / "final_dpo_pairs.csv"
+    final_csv = pairs_dir / "dpo_pairs.csv"
     if not csv_has_rows(final_csv):
         raise RuntimeError(
             f"The scorer produced no DPO pairs: {final_csv}. "
