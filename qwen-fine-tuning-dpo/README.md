@@ -11,24 +11,28 @@ generate the CSV using the trace-processing workflow in
 - A CUDA GPU with BF16 support, sufficient VRAM and disk space, and a working
   NVIDIA driver. Training uses a 4-bit quantized base model and updates a LoRA
   adapter; it does not update worker models.
-- A Python environment with CUDA-compatible PyTorch, `transformers` with
+- `uv` and a Python environment with CUDA-compatible PyTorch, `transformers` with
   Qwen3.5 support, `peft`, `bitsandbytes`, `numpy`, and `safetensors`.
-  The commands below use the existing `.dpo-venv-clean` environment; create
+  The commands below use a `.dpo-venv-clean` environment; create it with `uv`
   or substitute a suitable environment on your machine. You can check imports
   with `./.dpo-venv-clean/bin/python environment_debugging.py`.
 - Access to the Qwen model and tokenizer on Hugging Face, or an existing local
   cache. The trainer loads the pinned revision recorded in the CSV, so the
   model name and tokenizer/chat-template hashes must match its format contract.
 
-For a new environment, create the virtual environment, install a PyTorch
-build appropriate for your CUDA setup using the
-[PyTorch installation instructions](https://pytorch.org/get-started/locally/),
-and install the remaining packages:
+For a new environment, create a Python 3.12 virtual environment with `uv`:
 
 ```bash
-python3 -m venv .dpo-venv-clean
-# Install the appropriate PyTorch build into .dpo-venv-clean first.
-./.dpo-venv-clean/bin/python -m pip install transformers peft bitsandbytes numpy safetensors
+uv venv --python 3.12 .dpo-venv-clean
+```
+
+Install a PyTorch build appropriate for your CUDA setup using the
+[PyTorch installation instructions](https://pytorch.org/get-started/locally/)
+and `uv pip install --python .dpo-venv-clean/bin/python` with the selected
+packages and index URL. Then install the remaining packages and check imports:
+
+```bash
+uv pip install --python .dpo-venv-clean/bin/python transformers peft bitsandbytes numpy safetensors
 ./.dpo-venv-clean/bin/python environment_debugging.py
 ```
 

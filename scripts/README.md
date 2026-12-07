@@ -3,9 +3,8 @@
 This guide runs one SWE-bench Lite task, records the coordinator's decisions,
 and turns them into synthetic preference pairs. It stops at `dpo_pairs.csv`;
 it does not train a model. Run all commands from the repository's `scripts/`
-directory. The example uses a new `../data/toy_run/experiment-01` directory
-so it does not mix with other attempts; choose another fresh name if that
-directory already exists.
+directory. The example uses a new `../data/toy_run` directory
+so it does not interfere with other attempts.
 
 ## 1. Prepare the environment
 
@@ -56,9 +55,44 @@ task-container label and the configured `CONTAINER_PREFIX` at startup. Do not
 run it alongside other experiments using the same prefix. You can set a unique
 `CONTAINER_PREFIX` in the shell before collection.
 
-## 2. Collect a coordinator trace
+## 2. Load task metadata (optional)
 
-Note that this is not expected to complete the task, fir the training set, this was executed with 30 coordinator steps and 45 worker steps to provide a large enough budget to collect relevant data.
+The repository already includes the SWE-bench Lite dev and test metadata at
+`../data/metadata/dev_metadata.csv` and `../data/metadata/test_metadata.csv`.
+The example below uses the existing dev CSV, so you can skip this section.
+The repository also includes a 30-task test sample at
+`../data/metadata/metadata_test_final.csv`.
+
+To load the dev and test splits from Hugging Face from scratch, run the
+following after preparing the environment. These commands write to a separate
+directory and do not overwrite the metadata in the repository:
+
+```bash
+mkdir -p ../data/toy_run/metadata
+./swebench/bin/python load_task_metadata.py \
+  --split dev --output ../data/toy_run/metadata --name dev_metadata
+./swebench/bin/python load_task_metadata.py \
+  --split test --output ../data/toy_run/metadata --name test_metadata
+```
+
+The loader downloads `princeton-nlp/SWE-bench_Lite` and writes the named CSVs
+in the output directory, which must already exist. It does not pin a dataset
+revision, so regenerated metadata may differ if the upstream dataset changes.
+To create a 30-task test sample from the downloaded test split:
+
+```bash
+./swebench/bin/python ../data/sample_final_test.py \
+  --metadata-path ../data/toy_run/metadata/test_metadata.csv \
+  --num-test-tasks 30 \
+  --output-path ../data/toy_run/metadata/metadata_test_final.csv
+```
+
+The sampling script uses seed 42. To collect traces using regenerated metadata,
+pass the appropriate CSV to `--metadata-path` in the next section.
+
+## 3. Collect a coordinator trace
+
+Note that this is not expected to complete the task, fir the training set, the run was executed with 30 coordinator steps and 45 worker steps to provide a large enough budget to collect relevant data.
 
 ```bash
 ./swebench/bin/python collect_traces.py \
@@ -90,7 +124,7 @@ rerun, the collector skips completed attempts whose decision files still exist
 and retries failed or partial attempts; use a new output directory for a
 separate experiment.
 
-## 3. Generate and score candidate actions
+## 4. Generate and score candidate actions
 
 After collecting at least one run with decision traces:
 
@@ -125,7 +159,7 @@ changing experiment settings.
 The wrapper checks that `dpo_pairs/dpo_pairs.csv` contains at least one pair
 after scoring. If it does not, inspect the scorer's output for details.
 
-## 4. Inspect the outputs
+## 5. Inspect the outputs
 
 Under `../data/toy_run/dpo_data/`:
 
