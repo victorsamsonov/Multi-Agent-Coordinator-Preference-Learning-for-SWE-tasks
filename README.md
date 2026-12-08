@@ -1,6 +1,6 @@
 # Multi-Agent Coordiantor Preference learning for SWE tasks
 
-I acknowledge using AI to accelerate the implementation of this project.
+I acknowledge using AI to accelerate the implementation of this project. Feel free to ask any questions if needed to set up the environments/ experiments 
 
 ## Third-party software
 
@@ -40,9 +40,7 @@ results, especially for model responses and across different hardware.
 
 ## Toy experiment (quickstart)
 
-This toy experiment is the quickstart: it runs a small-scale version of the
-workflow to help you get familiar with the repository. The author reproduced
-the toy setup in a new environment.
+This toy experiment is the QuickStart. Feel free to use
 
 1. [Collect traces and generate DPO pairs](scripts/README.md).
 2. [Train a toy Qwen DPO adapter (can skip and use QLoRA adapters I added to my hf repository)](qwen-fine-tuning-dpo/README.md).
@@ -89,7 +87,7 @@ the supplied files, applying `chosen_score > 3.5` and a score margin above
 0.75 to `dpo_pairs.csv` selects the same 262 pair identities as
 `dpo_pairs_filtered.csv`.
 
-The experiments were run on an Ubuntu machine. The report describes training
+The experiments were run on an Ubuntu machine. Training done
 on an RTX 4070 with 8 GB VRAM, a batch size of 1, gradient accumulation of 4,
 a 29,000-token cutoff, and 16 validation pairs.
 It reports approximately $200 in trace-collection costs across experiments;
@@ -99,7 +97,7 @@ on task failures, sequence lengths, API prices, and hardware; an 8 GB GPU is
 not guaranteed to fit every input. Disk, CPU and RAM requirements have not
 been measured for a fresh run.
 
-For reference, the paper reports 3/20 resolved tasks for base Qwen, 3/19 for
+In the paper we report 3/20 resolved tasks for base Qwen, 3/19 for
 the 3.0-cutoff run, and 4/22 for the stricter 3.5-cutoff run. These denominators count
 tasks with known outcomes, not all selected tasks, and the sets may differ;
 they are not an exact-match acceptance target for a new run. See the paper's
@@ -140,8 +138,7 @@ checkout; training-loss CSVs are not included in the tracked inputs. New runs
 produce new plots, with filenames based on their manifest labels. The notebook
 currently saves its trace-score plot as
 `cooridnator_trace_scores.png`, which differs from the saved paper figure's
-filename. See [submission progress](SUBMISSION_PROGRESS.md) for remaining
-differences and checks.
+filename.
 
 ### 1. Set up trace collection
 
@@ -407,7 +404,7 @@ JSON
 If using published adapters instead of training, set `include_training` to
 `false` for those entries and remove their `training_dir` fields. Analysis
 reads trace steps and benchmark reports, not the judge-score CSVs. For a plot
-comparing judge scores, follow the notebook instructions in the
+comparing judge scores, follow the notebook instructionsin the
 [serving guide](qwen-serving/README.md#8-score-the-traces-and-analyze-the-experiment)
 and point the notebook at the generated score files. These scripts overwrite
 their named CSVs and plots on reruns; use a new output directory to keep
