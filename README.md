@@ -1,6 +1,6 @@
 # Multi-Agent Coordiantor Preference learning for SWE tasks
 
-I acknowledge using AI to accelerate the implementation of this project. Feel free to ask any questions if needed to set up the environments/ experiments 
+I acknowledge using AI to accelerate the implementation of this project. Feel free to ask any questions if needed to set up the environments/ experiments. I have used AI to help format and instructed to include relevant commands or content I find relevant for reproducing/understanding.
 
 ## Third-party software
 
